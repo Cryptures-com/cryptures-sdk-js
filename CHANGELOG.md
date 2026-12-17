@@ -12,7 +12,7 @@
 
 ### Removed
 
-- `blockchain.wallet.generate`, `blockchain.wallet.deriveAddress`, `blockchain.wallet.derivePrivateKey`, `blockchain.operations.send`, `blockchain.contracts.deployToken`, `blockchain.contracts.mintToken` and `blockchain.contracts.burnToken`, with the `blockchain.wallet` and `blockchain.contracts` namespaces and their request and response types. The API no longer provides these operations.
+- `blockchain.wallet.generate`, `blockchain.wallet.deriveAddress`, `blockchain.wallet.derivePrivateKey`, `blockchain.operations.send`, `blockchain.contracts.deployToken`, `blockchain.contracts.mintToken` and `blockchain.contracts.burnToken`. The API no longer provides these operations.
 - The `giftcard_purchase_debit` and `giftcard_purchase_reversal` ledger entry types, which the API no longer returns. `LedgerEntryType` still accepts any string.
 
 ### Internal
