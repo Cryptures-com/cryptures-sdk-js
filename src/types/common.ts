@@ -54,26 +54,6 @@ export type PortfolioChain = 'ARB' | 'AVAX' | 'BASE' | 'BNB' | 'CELO' | 'ETH' | 
 /** Chains covered by historical-balance lookups. */
 export type BalanceHistoryChain = 'ARB' | 'AVAX' | 'BASE' | 'BNB' | 'BTC' | 'CELO' | 'ETH' | 'MATIC' | 'OP';
 
-/** Chains with an xpub/HD-derivation concept (address and private-key derivation). */
-export type HdChain =
-  | 'ADA'
-  | 'ARB'
-  | 'AVAX'
-  | 'BASE'
-  | 'BCH'
-  | 'BNB'
-  | 'BTC'
-  | 'CELO'
-  | 'DOGE'
-  | 'EGLD'
-  | 'ETH'
-  | 'FTM'
-  | 'LTC'
-  | 'MATIC'
-  | 'OP'
-  | 'TRON'
-  | 'VET';
-
 /** Chains with recommended-fee-tier coverage (`fee.get`). */
 export type FeeChain = 'BTC' | 'DOGE' | 'ETH' | 'LTC';
 

@@ -15,9 +15,7 @@ describe('Cryptures client', () => {
 
   it('exposes the three domains and their namespaces', () => {
     const client = makeClient();
-    expect(Object.keys(client.blockchain).sort()).toEqual(
-      ['contracts', 'data', 'fee', 'lookups', 'nft', 'operations', 'storage', 'wallet'].sort(),
-    );
+    expect(Object.keys(client.blockchain).sort()).toEqual(['data', 'fee', 'lookups', 'nft', 'operations', 'storage'].sort());
     expect(Object.keys(client.card).sort()).toEqual(['balance', 'cards', 'reports', 'tags', 'webhooks']);
     expect(Object.keys(client.compliance).sort()).toEqual(
       ['aml', 'monitoring', 'presets', 'sessions', 'walletScreening', 'webhooks'].sort(),

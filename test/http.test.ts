@@ -169,11 +169,7 @@ describe('retries', () => {
   });
 
   const nonRetryable: Array<[string, (c: Cryptures) => PromiseLike<unknown>]> = [
-    ['blockchain.operations.send', (c) => c.blockchain.operations.send('TRON', { fromPrivateKey: 'k', to: 'T', amount: '1' })],
     ['blockchain.operations.broadcast', (c) => c.blockchain.operations.broadcast('BTC', { txData: 'ab' })],
-    ['blockchain.contracts.deployToken', (c) => c.blockchain.contracts.deployToken({ chain: 'ETH', symbol: 'S', name: 'N', supply: '1', address: '0x', fromPrivateKey: 'k' })],
-    ['blockchain.contracts.mintToken', (c) => c.blockchain.contracts.mintToken({ chain: 'ETH', contractAddress: '0x', amount: '1', to: '0x', fromPrivateKey: 'k' })],
-    ['blockchain.contracts.burnToken', (c) => c.blockchain.contracts.burnToken({ chain: 'ETH', contractAddress: '0x', amount: '1', fromPrivateKey: 'k' })],
     ['card.cards.create', (c) => c.card.cards.create({ product_code: 'us_493_visa_bin', first_name: 'A', last_name: 'B', email: 'a@b.co', initial_load: 10 })],
     ['card.cards.fund', (c) => c.card.cards.fund('card_1', { amount: 10 })],
     ['card.cards.withdraw', (c) => c.card.cards.withdraw('card_1', { amount: 10 })],
@@ -183,7 +179,6 @@ describe('retries', () => {
     // Not retried since 0.1.1, matching the Go and Python SDKs.
     ['blockchain.operations.rpc', (c) => c.blockchain.operations.rpc('ETH', { method: 'eth_sendRawTransaction', params: ['0xf86c'], id: 1 })],
     ['blockchain.storage.uploadToIpfs', (c) => c.blockchain.storage.uploadToIpfs(new TextEncoder().encode('x'))],
-    ['blockchain.wallet.generate', (c) => c.blockchain.wallet.generate('ETH')],
     ['card.tags.create', (c) => c.card.tags.create({ name: 'Marketing' })],
     ['card.cards.setPin', (c) => c.card.cards.setPin('card_1', { pin: '123456' })],
     ['card.cards.terminate', (c) => c.card.cards.terminate('card_1')],

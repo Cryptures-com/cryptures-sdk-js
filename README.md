@@ -4,7 +4,7 @@ Official JS/TS SDK for the [Cryptures](https://cryptures.com) API: blockchain in
 
 Cryptures is building a connectivity layer between blockchain networks, financial services, compliance providers and businesses. This package wraps its REST API behind one typed client, with:
 
-- **One method per API operation**, covering all 81 operations, grouped the way the API reference groups them (`client.blockchain.*`, `client.card.*`, `client.compliance.*`).
+- **One method per API operation**, covering 74 operations, grouped the way the API reference groups them (`client.blockchain.*`, `client.card.*`, `client.compliance.*`).
 - **TypeScript types for every request and response**, including per-chain response shapes (for example, `getBalance('BTC', ...)` is typed as the UTXO balance shape and `getBalance('CELO', ...)` as the CELO shape).
 - **Typed errors** with the API's `code`, `message`, `requestId` and HTTP `status`.
 - **Automatic retries** with exponential backoff on network errors and 5xx responses. Calls that move money, broadcast transactions or bill per call are left out of automatic retries.
@@ -67,29 +67,23 @@ Every method also accepts a final `options` argument, `{ signal, timeout, maxRet
 ### Blockchain
 
 ```ts
-// Generate an HD wallet. The mnemonic is returned in plaintext once, so store it securely.
-const { mnemonic, xpub } = await client.blockchain.wallet.generate('ETH');
-const { address } = await client.blockchain.wallet.deriveAddress('ETH', xpub, 0);
-
 // Native, token and NFT holdings
+const address = '0x5041F19dC1659E33848cc0f77cbF7447de562917';
 const portfolio = await client.blockchain.data.getPortfolio('ETH', address, {
   tokenTypes: ['native', 'fungible'],
 });
 
-// Recommended fee tiers, then a signed transfer
+// Recommended fee tiers
 const fees = await client.blockchain.fee.getRecommended('ETH');
-const { txId } = await client.blockchain.operations.send('ETH', {
-  currency: 'ETH',
-  amount: '0.001',
-  to: '0x5041F19dC1659E33848cc0f77cbF7447de562917',
-  fromPrivateKey: process.env.SENDER_PRIVATE_KEY!,
-});
+
+// Broadcast a transaction you have already signed (hex-encoded raw transaction)
+const { txId } = await client.blockchain.operations.broadcast('ETH', { txData: signedTxHex });
 
 // Raw JSON-RPC to the chain's node. RPC-level errors come back in `error` with HTTP 200.
 const block = await client.blockchain.operations.rpc<string>('ETH', { id: 1, method: 'eth_blockNumber' });
 ```
 
-Namespaces: `data`, `operations`, `wallet`, `contracts`, `fee`, `lookups`, `nft`, `storage`.
+Namespaces: `data`, `operations`, `fee`, `lookups`, `nft`, `storage`.
 
 ### Cards (Expense Management)
 
@@ -208,10 +202,9 @@ Network errors, timeouts and `5xx` responses are retried up to `maxRetries` time
 
 These operations are **not retried automatically**, because after a failure you can't tell whether they took effect, or because repeating them costs money:
 
-- `blockchain.operations.send` and `broadcast`, and `blockchain.contracts.deployToken`, `mintToken` and `burnToken`. A `500` after the API's roughly 5-second wait does **not** mean nothing was broadcast.
+- `blockchain.operations.broadcast`. A `500` after the API's roughly 5-second wait does **not** mean nothing was broadcast.
 - `blockchain.operations.rpc`, the JSON-RPC gateway. A call can be a broadcast, such as `eth_sendRawTransaction`, and a `5xx` after it does not mean it failed.
 - `blockchain.storage.uploadToIpfs`, which is billed per call.
-- `blockchain.wallet.generate`, where a retry would return a different new wallet.
 - `card.cards.create`, `fund` and `withdraw`, which move money, and the card state changes `setPin`, `block`, `unblock` and `terminate`.
 - `card.cards.submitKyc`, which charges a fee and has an unknown outcome after a `502` or `504`.
 - `card.tags.create`.

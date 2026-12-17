@@ -1,11 +1,5 @@
 [
   {
-    "operationId": "address.derive",
-    "method": "GET",
-    "path": "/api/v1/blockchain/wallet/{chain}/address/{xpub}/{index}",
-    "tag": "blockchain.wallet"
-  },
-  {
     "operationId": "balance-history.get",
     "method": "GET",
     "path": "/api/v1/blockchain/data/balance-history/{chain}/{address}",
@@ -270,24 +264,6 @@
     "tag": "compliance.webhooks"
   },
   {
-    "operationId": "contract.token.burn",
-    "method": "POST",
-    "path": "/api/v1/blockchain/operations/contract/token/burn",
-    "tag": "blockchain.contract"
-  },
-  {
-    "operationId": "contract.token.deploy",
-    "method": "POST",
-    "path": "/api/v1/blockchain/operations/contract/token/deploy",
-    "tag": "blockchain.contract"
-  },
-  {
-    "operationId": "contract.token.mint",
-    "method": "POST",
-    "path": "/api/v1/blockchain/operations/contract/token/mint",
-    "tag": "blockchain.contract"
-  },
-  {
     "operationId": "exchange.rate",
     "method": "GET",
     "path": "/api/v1/blockchain/data/rate/{symbol}",
@@ -402,12 +378,6 @@
     "tag": "blockchain.data"
   },
   {
-    "operationId": "privatekey.derive",
-    "method": "POST",
-    "path": "/api/v1/blockchain/key/{chain}/derive",
-    "tag": "blockchain.key"
-  },
-  {
     "operationId": "rpc.gateway",
     "method": "POST",
     "path": "/api/v1/blockchain/operations/rpc/{chain}",
@@ -462,12 +432,6 @@
     "tag": "blockchain.data"
   },
   {
-    "operationId": "tx.send",
-    "method": "POST",
-    "path": "/api/v1/blockchain/operations/transaction/{chain}/send",
-    "tag": "blockchain.operations"
-  },
-  {
     "operationId": "utxo.batch",
     "method": "POST",
     "path": "/api/v1/blockchain/data/utxo/batch",
@@ -478,11 +442,5 @@
     "method": "GET",
     "path": "/api/v1/blockchain/data/utxo/{chain}/{address}",
     "tag": "blockchain.data"
-  },
-  {
-    "operationId": "wallet.generate",
-    "method": "GET",
-    "path": "/api/v1/blockchain/wallet/{chain}",
-    "tag": "blockchain.wallet"
   }
 ]
