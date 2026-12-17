@@ -12,14 +12,9 @@ import { MANIFEST, jsonResponse, makeClient, stubFetch } from './helpers.js';
 const RETRY_MATRIX: Record<string, boolean> = {
   // Never retried: repeating them could duplicate a broadcast, a charge, a
   // money movement or another irreversible side effect.
-  'tx.send': false,
   'tx.broadcast': false,
   'rpc.gateway': false, // may carry eth_sendRawTransaction
-  'contract.token.deploy': false,
-  'contract.token.mint': false,
-  'contract.token.burn': false,
   'storage.ipfs.upload': false, // billed per call
-  'wallet.generate': false, // a retry returns a different wallet
   'card.create': false,
   'card.fund': false,
   'card.withdraw': false,
@@ -34,7 +29,6 @@ const RETRY_MATRIX: Record<string, boolean> = {
   'compliance.wallet_screening.create': false, // retried only with an Idempotency-Key
 
   // Retried: reads, and idempotent writes.
-  'address.derive': true,
   'balance-history.get': true,
   'balance.batch': true,
   'balance.check': true,
@@ -86,7 +80,6 @@ const RETRY_MATRIX: Record<string, boolean> = {
   'nft.collection.get': true,
   'nft.owner.get': true,
   'portfolio.get': true,
-  'privatekey.derive': true,
   'security.address-check': true,
   'sentiment.fear-greed': true,
   'token.transfers': true,

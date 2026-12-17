@@ -5,10 +5,6 @@ const D = '/api/v1/blockchain/data';
 const BTC_ADDR = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa';
 const EVM_ADDR = '0xae680ed83baf08a8028118bd19859f8a0e744cc6';
 const TRON_ADDR = 'TXYZopYRdj2D9XRtbG411XZZ3kM5VkAeBf';
-const XPUB =
-  'xpub6CUGRUonZSQ4TWtTMmzXdrXDtypWKiKrhko4egpiMZbpiaQL2jkwSB1icqYh2cfDfVxdx4df189oLKnC5fSwqPfgyP3hooxujYzAu3fDVmz';
-const MNEMONIC = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
-const TX = { txId: '0x4a198d0d4c28a6a092d0e7598691f25f9defd69fe9e284205cd8b826bd6c09a3' };
 
 export const blockchainDataCases: EndpointCase[] = [
   {
@@ -339,54 +335,6 @@ export const blockchainDataCases: EndpointCase[] = [
 
 export const blockchainOperationsCases: EndpointCase[] = [
   {
-    operationId: 'tx.send',
-    sdkMethod: 'blockchain.operations.send',
-    label: 'EVM body',
-    call: (c) =>
-      c.blockchain.operations.send('ETH', {
-        currency: 'ETH',
-        amount: '0.001',
-        to: '0x5041F19dC1659E33848cc0f77cbF7447de562917',
-        fee: { gasLimit: '21000', gasPrice: '50' },
-        nonce: 0,
-        fromPrivateKey: 'SENDER_ADDRESS_PRIVATE_KEY',
-      }),
-    request: {
-      method: 'POST',
-      path: '/api/v1/blockchain/operations/transaction/ETH/send',
-      body: {
-        currency: 'ETH',
-        amount: '0.001',
-        to: '0x5041F19dC1659E33848cc0f77cbF7447de562917',
-        fee: { gasLimit: '21000', gasPrice: '50' },
-        nonce: 0,
-        fromPrivateKey: 'SENDER_ADDRESS_PRIVATE_KEY',
-      },
-    },
-    response: { body: TX },
-  },
-  {
-    operationId: 'tx.send',
-    sdkMethod: 'blockchain.operations.send',
-    label: 'UTXO body',
-    call: (c) =>
-      c.blockchain.operations.send('BTC', {
-        fromUTXO: [{ txHash: '3eb2c7a8eba726e442bea738a008d9f8ba4576d4946f18040a143193eeff6824', index: 24, privateKey: 'WIF_KEY' }],
-        to: [{ address: BTC_ADDR, value: 0.0001 }],
-        changeAddress: '34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo',
-      }),
-    request: {
-      method: 'POST',
-      path: '/api/v1/blockchain/operations/transaction/BTC/send',
-      body: {
-        fromUTXO: [{ txHash: '3eb2c7a8eba726e442bea738a008d9f8ba4576d4946f18040a143193eeff6824', index: 24, privateKey: 'WIF_KEY' }],
-        to: [{ address: BTC_ADDR, value: 0.0001 }],
-        changeAddress: '34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo',
-      },
-    },
-    response: { body: { txId: 'c83f8818db43d9ba4accfe454aa44fc33123d47a4f89d47b314d6748eb0e9bc9' } },
-  },
-  {
     operationId: 'tx.broadcast',
     sdkMethod: 'blockchain.operations.broadcast',
     call: (c) => c.blockchain.operations.broadcast('BTC', { txData: '62BD544D1B9031EFC330A3E855CC3A0D51CA5131455C1AB3BCAC6D243F65460D' }),
@@ -417,92 +365,6 @@ export const blockchainOperationsCases: EndpointCase[] = [
       },
     },
     response: { body: { jsonrpc: '2.0', id: 1, result: [{ signature: 'sigExample', slot: 123 }] } },
-  },
-];
-
-export const blockchainWalletCases: EndpointCase[] = [
-  {
-    operationId: 'wallet.generate',
-    sdkMethod: 'blockchain.wallet.generate',
-    call: (c) => c.blockchain.wallet.generate('BTC'),
-    request: { method: 'GET', path: '/api/v1/blockchain/wallet/BTC' },
-    response: { body: { mnemonic: MNEMONIC, xpub: XPUB } },
-  },
-  {
-    operationId: 'wallet.generate',
-    sdkMethod: 'blockchain.wallet.generate',
-    label: 'recover from mnemonic',
-    call: (c) => c.blockchain.wallet.generate('ETH', { mnemonic: MNEMONIC }),
-    request: { method: 'GET', path: '/api/v1/blockchain/wallet/ETH', query: { mnemonic: MNEMONIC } },
-    response: { body: { mnemonic: MNEMONIC, xpub: XPUB } },
-  },
-  {
-    operationId: 'address.derive',
-    sdkMethod: 'blockchain.wallet.deriveAddress',
-    call: (c) => c.blockchain.wallet.deriveAddress('BTC', XPUB, 0),
-    request: { method: 'GET', path: `/api/v1/blockchain/wallet/BTC/address/${XPUB}/0` },
-    response: { body: { address: 'bc1qderivedaddressexample000000000000' } },
-  },
-  {
-    operationId: 'address.derive',
-    sdkMethod: 'blockchain.wallet.deriveAddress',
-    label: 'EGLD segment is percent-encoded',
-    call: (c) => c.blockchain.wallet.deriveAddress('EGLD', 'word one two', 3),
-    request: { method: 'GET', path: '/api/v1/blockchain/wallet/EGLD/address/word%20one%20two/3' },
-    response: { body: { address: 'erd1example' } },
-  },
-  {
-    operationId: 'privatekey.derive',
-    sdkMethod: 'blockchain.wallet.derivePrivateKey',
-    call: (c) => c.blockchain.wallet.derivePrivateKey('ETH', { mnemonic: MNEMONIC, index: 0 }),
-    request: { method: 'POST', path: '/api/v1/blockchain/key/ETH/derive', body: { mnemonic: MNEMONIC, index: 0 } },
-    response: { body: { key: '0xprivatekeytest123' } },
-  },
-];
-
-export const blockchainContractsCases: EndpointCase[] = [
-  {
-    operationId: 'contract.token.deploy',
-    sdkMethod: 'blockchain.contracts.deployToken',
-    call: (c) =>
-      c.blockchain.contracts.deployToken({
-        chain: 'BSC',
-        symbol: 'MTK',
-        name: 'My Token',
-        supply: '1000000',
-        digits: 18,
-        address: EVM_ADDR,
-        fromPrivateKey: 'PK',
-      }),
-    request: {
-      method: 'POST',
-      path: '/api/v1/blockchain/operations/contract/token/deploy',
-      body: { chain: 'BSC', symbol: 'MTK', name: 'My Token', supply: '1000000', digits: 18, address: EVM_ADDR, fromPrivateKey: 'PK' },
-    },
-    response: { body: TX },
-  },
-  {
-    operationId: 'contract.token.mint',
-    sdkMethod: 'blockchain.contracts.mintToken',
-    call: (c) =>
-      c.blockchain.contracts.mintToken({ chain: 'ETH', contractAddress: '0xtoken', amount: '100', to: EVM_ADDR, fromPrivateKey: 'PK' }),
-    request: {
-      method: 'POST',
-      path: '/api/v1/blockchain/operations/contract/token/mint',
-      body: { chain: 'ETH', contractAddress: '0xtoken', amount: '100', to: EVM_ADDR, fromPrivateKey: 'PK' },
-    },
-    response: { body: TX },
-  },
-  {
-    operationId: 'contract.token.burn',
-    sdkMethod: 'blockchain.contracts.burnToken',
-    call: (c) => c.blockchain.contracts.burnToken({ chain: 'ALGO', contractAddress: '12345', amount: '5', fromPrivateKey: 'PK' }),
-    request: {
-      method: 'POST',
-      path: '/api/v1/blockchain/operations/contract/token/burn',
-      body: { chain: 'ALGO', contractAddress: '12345', amount: '5', fromPrivateKey: 'PK' },
-    },
-    response: { body: TX },
   },
 ];
 
@@ -677,8 +539,6 @@ export const blockchainStorageCases: EndpointCase[] = [
 export const blockchainCases: EndpointCase[] = [
   ...blockchainDataCases,
   ...blockchainOperationsCases,
-  ...blockchainWalletCases,
-  ...blockchainContractsCases,
   ...blockchainFeeCases,
   ...blockchainLookupsCases,
   ...blockchainNftCases,

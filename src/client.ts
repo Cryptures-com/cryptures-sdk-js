@@ -49,7 +49,7 @@ function isBrowser(): boolean {
  * ```
  */
 export class Cryptures {
-  /** Blockchain data, transactions, wallets, contracts, fees, NFTs and storage. */
+  /** Blockchain data, transactions, fees, NFTs and storage. */
   readonly blockchain: BlockchainDomain;
   /** Virtual cards, the shared USD balance, tags, reports and card webhooks. */
   readonly card: CardDomain;
